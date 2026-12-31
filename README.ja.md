@@ -9,10 +9,10 @@ Unity で選択した GameObject、Material、ScriptableObject のインスペ�
 Unity 2022.3 以降の Package Manager で **Add package from git URL** を選び、次の URL を入力します。
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-Git を使わない場合は [0.6.0 のアーカイブ](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz)をダウンロードし、**Add package from tarball** で開きます。ソースを編集する場合は **Add package from disk** でパッケージの [package.json](unity/com.kibalab.web-inspector/package.json) を選びます。
+Git を使わない場合は [0.6.1 のアーカイブ](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz)をダウンロードし、**Add package from tarball** で開きます。ソースを編集する場合は **Add package from disk** でパッケージの [package.json](unity/com.kibalab.web-inspector/package.json) を選びます。
 
 ## Speed Limiter の例
 

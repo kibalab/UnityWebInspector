@@ -10,10 +10,10 @@ description: Install the Unity package and publish the Speed Limiter sample on a
 In Unity 2022.3 or later, open **Window → Package Manager**. Choose **Add package from git URL** and paste this address.
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-Without Git, download the [0.6.0 package](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz) and choose **Add package from tarball**.
+Without Git, download the [0.6.1 package](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz) and choose **Add package from tarball**.
 
 ## Export the sample {#export}
 

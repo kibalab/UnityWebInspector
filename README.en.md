@@ -9,10 +9,10 @@ Export the Inspector for a Unity GameObject, Material, or ScriptableObject as a 
 In Unity 2022.3 or later, open Package Manager, choose **Add package from git URL**, and enter the following URL.
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-To install without Git, download the [0.6.0 archive](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz) and choose **Add package from tarball**. To work on the package source, choose **Add package from disk** and select [package.json](unity/com.kibalab.web-inspector/package.json).
+To install without Git, download the [0.6.1 archive](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz) and choose **Add package from tarball**. To work on the package source, choose **Add package from disk** and select [package.json](unity/com.kibalab.web-inspector/package.json).
 
 ## Speed Limiter example
 

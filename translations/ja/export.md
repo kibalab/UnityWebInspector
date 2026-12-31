@@ -10,10 +10,10 @@ description: Unity パッケージをインストールし、Speed Limiter の�
 Unity 2022.3 以降で **Window → Package Manager** を開きます。**Add package from git URL** を選び、次の URL を貼り付けます。
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-Git を使わない場合は [0.6.0 のパッケージ](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz)をダウンロードし、**Add package from tarball** を選びます。
+Git を使わない場合は [0.6.1 のパッケージ](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz)をダウンロードし、**Add package from tarball** を選びます。
 
 ## サンプルの書き出し {#export}
 

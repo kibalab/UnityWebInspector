@@ -1,6 +1,6 @@
 {
   "name": "com.kibalab.web-inspector",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "displayName": "Web Inspector Exporter",
   "description": "Export GameObjects, materials and ScriptableObjects as interactive inspectors for static websites.",
   "license": "MIT",

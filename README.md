@@ -9,10 +9,10 @@ Unity에서 선택한 GameObject, Material, ScriptableObject의 인스펙터를 
 Unity 2022.3 이상에서 Package Manager를 열고 **Add package from git URL**에 다음 주소를 입력합니다.
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-Git 없이 설치하려면 [0.6.0 설치 파일](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz)을 내려받아 **Add package from tarball**로 엽니다. 패키지 소스를 수정하려면 **Add package from disk**에서 [package.json](unity/com.kibalab.web-inspector/package.json)을 선택합니다.
+Git 없이 설치하려면 [0.6.1 설치 파일](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz)을 내려받아 **Add package from tarball**로 엽니다. 패키지 소스를 수정하려면 **Add package from disk**에서 [package.json](unity/com.kibalab.web-inspector/package.json)을 선택합니다.
 
 ## Speed Limiter 예제
 

@@ -10,10 +10,10 @@ description: Unity에 패키지를 설치하고 Speed Limiter 인스펙터를 �
 Unity 2022.3 이상에서 **Window → Package Manager**를 엽니다. **Add package from git URL**을 선택하고 아래 주소를 붙여 넣습니다.
 
 ```text
-https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.0
+https://github.com/kibalab/UnityWebInspector.git?path=/unity/com.kibalab.web-inspector#v0.6.1
 ```
 
-Git 없이 설치하려면 [0.6.0 패키지](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.0/com.kibalab.web-inspector-0.6.0.tgz)를 내려받아 **Add package from tarball**로 엽니다.
+Git 없이 설치하려면 [0.6.1 패키지](https://github.com/kibalab/UnityWebInspector/releases/download/v0.6.1/com.kibalab.web-inspector-0.6.1.tgz)를 내려받아 **Add package from tarball**로 엽니다.
 
 ## 예제 내보내기 {#export}
 
