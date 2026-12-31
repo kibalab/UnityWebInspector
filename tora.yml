@@ -1,0 +1,12 @@
+schema: 1
+id: unity-web-inspector
+title: UnityWebInspector
+docsLabel: { en: Guide, ko: 사용 안내, ja: ガイド }
+url: https://kibalab.github.io/UnityWebInspector/
+logo: site/mark.svg
+accent: "#2167bc"
+locale: en
+locales:
+  en: { label: English, prefix: "" }
+  ko: { label: 한국어, prefix: ko }
+  ja: { label: 日本語, prefix: ja }

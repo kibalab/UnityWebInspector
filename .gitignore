@@ -2,6 +2,8 @@
 /artifacts/
 /node_modules/
 /dist/
+/build/
+/shared/snippets/SpeedLimiterEditor.cs
 /demo/
 /compare/
 /Export/
