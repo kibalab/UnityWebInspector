@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Inspector</title>
+  <link rel="stylesheet" href="./object.css">
+  <link rel="stylesheet" href="./view.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./skin.css">
+  <link rel="stylesheet" href="./materials.css">
+  <link rel="stylesheet" href="./popups.css">
+  <link rel="stylesheet" href="./color-picker.css">
+  <link rel="stylesheet" href="./context.css">
+  <link rel="stylesheet" href="./project.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div class="page-name">
+        <h1 id="title">Web Inspector</h1>
+        <span id="version"></span>
+      </div>
+      <div class="tools">
+        <div class="mode" role="group" aria-label="표시 범위">
+          <button type="button" id="full" aria-pressed="true">오브젝트 전체</button>
+          <button type="button" id="single" aria-pressed="false">컴포넌트만</button>
+        </div>
+        <select id="theme" aria-label="테마">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+        <button type="button" id="reset">초기화</button>
+        <button type="button" id="toggle-project" aria-pressed="true" aria-controls="project">Project</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <nav class="hierarchy" aria-label="게임 오브젝트">
+        <h2>Hierarchy</h2>
+        <input id="filter" type="search" aria-label="오브젝트 검색" placeholder="검색" autocomplete="off">
+        <div id="tree"></div>
+        <select id="mobile" aria-label="오브젝트 선택"></select>
+      </nav>
+      <section id="project" aria-label="Project"></section>
+      <section class="stage" aria-label="인스펙터">
+        <select id="component" aria-label="컴포넌트 선택" hidden></select>
+        <div id="panel"></div>
+      </section>
+    </div>
+    <p id="status" role="status">인스펙터를 불러오는 중입니다.</p>
+    <details id="issues" hidden>
+      <summary id="issue-title">진단 정보</summary>
+      <ul id="messages"></ul>
+    </details>
+    <noscript>이 인스펙터를 사용하려면 JavaScript가 필요합니다.</noscript>
+  </main>
+</body>
+</html>

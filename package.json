@@ -1,0 +1,9 @@
+{
+  "name": "web-inspector-dev",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/runtime.test.mjs",
+    "release": "npm test && npm pack ./unity/com.kibalab.web-inspector --ignore-scripts"
+  }
+}

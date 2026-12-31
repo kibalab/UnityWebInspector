@@ -1,0 +1,40 @@
+{
+  "name": "com.kibalab.web-inspector",
+  "version": "0.6.0",
+  "displayName": "Web Inspector Exporter",
+  "description": "Export GameObjects, materials and ScriptableObjects as interactive inspectors for static websites.",
+  "license": "MIT",
+  "unity": "2022.3",
+  "samples": [
+    {
+      "displayName": "Speed Limiter",
+      "description": "A custom inspector with a conditional speed field clamped to 0–100.",
+      "path": "Samples~/SpeedLimiter"
+    }
+  ],
+  "files": [
+    "Editor.meta",
+    "Editor/*.asmdef",
+    "Editor/*.asmdef.meta",
+    "Editor/Portable.meta",
+    "Editor/Portable/*.cs",
+    "Editor/Portable/*.cs.meta",
+    "WebRuntime~/index.html",
+    "WebRuntime~/package.json",
+    "WebRuntime~/*.js",
+    "WebRuntime~/*.css",
+    "Samples~/SpeedLimiter/*.cs",
+    "Samples~/SpeedLimiter/Editor/*.cs",
+    "LICENSE.md.meta",
+    "package.json.meta",
+    "README.md.meta"
+  ],
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "KibaLab.WebInspector.Editor",
+  "rootNamespace": "KibaLab.WebInspector",
+  "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["Newtonsoft.Json.dll"]
+}
