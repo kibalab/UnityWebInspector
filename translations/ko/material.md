@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 description: Standard 셰이더의 렌더링 모드를 바꾸고 Alpha Cutoff를 조절합니다.
 ---
 

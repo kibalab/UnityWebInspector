@@ -17,4 +17,4 @@ Unity에서 GameObject, Material, ScriptableObject의 인스펙터를 웹 페이
 
 :::snippet @shared/snippets/SpeedLimiterEditor.cs method=SpeedLimiterEditor.OnInspectorGUI
 
-[설치와 내보내기](./export.md) · [머티리얼 예제](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)
+[설치와 내보내기](./export.md) · [커스텀 에디터](./custom.md) · [Odin Inspector](./odin.md) · [Standard 머티리얼](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)

@@ -3,6 +3,7 @@ import { reflect } from './reflection.js';
 import { library, unknown } from './library.js';
 import { world, vec, components, vectorType } from './world.js';
 import { GUI } from './gui.js';
+import { drawAttributes } from './attributes.js';
 import { MaterialHost, materialAPI, restoreMaterial } from './materials.js';
 import { toolkit, drawTree } from './toolkit.js';
 
@@ -57,6 +58,7 @@ function makeEditor(r,target) {
       if(gui.material)gui.material.draw();
       else if(tree)drawTree(r,tree);
       else if(e.onGUI>=0)r.vm.call(e.onGUI,code);
+      else if(e.inspector)drawAttributes(gui,e.inspector);
       else gui.defaults();
     }catch(error){
       gui.disabled=false;gui.indent=0;
@@ -130,6 +132,7 @@ function makeEditor(r,target) {
       if(target.$material)gui.material=new MaterialHost(gui);
       started=false;tree=null;
       gui.expanded.clear();gui.drawers.clear();
+      gui.activeTab=undefined;
       for(const k of Object.keys(code))if(k!=='$target'&&k!=='$type')delete code[k];
       const list=this.run();r.onChange?.(e.id);return list;
     }

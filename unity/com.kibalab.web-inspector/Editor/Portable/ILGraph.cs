@@ -115,6 +115,7 @@ namespace Kiba.WebInspector.Portable
         {
             if (type == null || type.IsGenericParameter || type.HasElementType) return false;
             string assembly = type.Assembly.GetName().Name;
+            if (assembly.StartsWith("Sirenix.", StringComparison.Ordinal)) return false;
             return !(assembly == "mscorlib" || assembly == "netstandard" || assembly == "System" ||
                 assembly == "UnityEditor" || assembly == "UnityEngine" || assembly == "Microsoft.CSharp" ||
                 assembly.StartsWith("System.", StringComparison.Ordinal) ||
@@ -232,6 +233,8 @@ namespace Kiba.WebInspector.Portable
             {
                 foreach (var attr in CustomAttributeData.GetCustomAttributes(field))
                 {
+                    // Declarative inspector settings are exported separately, without plugin code.
+                    if (attr.AttributeType.Assembly.GetName().Name.StartsWith("Sirenix.", StringComparison.Ordinal)) continue;
                     var args = new List<AttributeArg>();
                     var parameters = attr.Constructor.GetParameters();
                     for (int i = 0; i < attr.ConstructorArguments.Count; ++i)

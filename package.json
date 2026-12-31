@@ -4,7 +4,7 @@
   "license": "MIT",
   "scripts": {
     "docs": "node scripts/docs.mjs",
-    "test": "node --test test/runtime.test.mjs",
+    "test": "node --test test/runtime.test.mjs test/showcase.test.mjs",
     "release": "npm test && npm pack ./unity/com.kibalab.web-inspector --ignore-scripts"
   }
 }

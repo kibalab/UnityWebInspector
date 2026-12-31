@@ -17,4 +17,4 @@ Unity から GameObject、Material、ScriptableObject を書き出すと、静�
 
 :::snippet @shared/snippets/SpeedLimiterEditor.cs method=SpeedLimiterEditor.OnInspectorGUI
 
-[インストールと書き出し](./export.md) · [マテリアルを試す](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)
+[インストールと書き出し](./export.md) · [カスタムエディター](./custom.md) · [Odin Inspector](./odin.md) · [Standard マテリアル](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)

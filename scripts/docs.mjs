@@ -8,11 +8,14 @@ import {createScene} from '../unity/com.kibalab.web-inspector/WebRuntime~/scene.
 const pkg = 'unity/com.kibalab.web-inspector';
 const runtime = pkg + '/WebRuntime~';
 const examples = 'site/examples.json.gz';
+const showcase = 'site/showcase.json.gz';
 const read = path => readFileSync(path, 'utf8');
 const json = path => JSON.parse(read(path));
 const out = 'build';
 const panels = {
   index: {name: 'speed', title: 'Speed Limiter', query: '&amp;component=SpeedLimiter', height: 78},
+  custom: {name: 'pulse', title: 'Pulse Scope', query: '&amp;component=PulseScope', height: 350},
+  odin: {name: 'drone', title: 'Drone Loadout', query: '&amp;component=DroneLoadout', height: 304},
   material: {name: 'standard', title: 'Standard · ShaderGUI', query: '', height: 650}
 };
 
@@ -27,6 +30,24 @@ if (process.argv[2] === '--refresh') {
   writeFileSync(examples, gzipSync(JSON.stringify({skin, speed, standard}), {level: 9}));
 }
 const {skin, speed, standard} = JSON.parse(gunzipSync(readFileSync(examples)));
+// Pass the two Unity export folders in the same order as the sample components.
+if (process.argv[2] === '--refresh-showcase') {
+  const scenes = {};
+  for (const [name, folder] of [['pulse', process.argv[3]], ['drone', process.argv[4]]]) {
+    const {skin: exportedSkin, ...scene} = json(join(folder, 'inspector.json'));
+    assert.equal(scene.version, speed.version);
+    assert.deepEqual(exportedSkin, skin);
+    assert.deepEqual(scene.il.diagnostics, []);
+    assert.deepEqual(scene.warnings, []);
+    for (const method of scene.il.methods.filter(m => m.code?.length)) {
+      assert.ok(['PulseScope', 'PulseScopeEditor', 'DroneLoadout'].includes(method.owner), method.owner);
+    }
+    assert.doesNotMatch(JSON.stringify(scene), /Sirenix\.|[a-z]:[\\/]/i);
+    scenes[name] = scene;
+  }
+  writeFileSync(showcase, gzipSync(JSON.stringify(scenes), {level: 9}));
+}
+const {pulse, drone} = JSON.parse(gunzipSync(readFileSync(showcase)));
 const editor = createScene(speed).editor(speed.objects.find(o => o.type === 'SpeedLimiter').id);
 editor.run();
 const field = label => editor.commands.find(c => c.label === label);
@@ -53,7 +74,7 @@ for (const file of readdirSync(runtime).filter(f => /\.(css|js)$/.test(f))) {
   copyFileSync(join(runtime, file), join(dir, file));
 }
 const shell = read(join(runtime, 'index.html')).replaceAll('="./', '="../');
-for (const [name, scene] of Object.entries({speed, standard})) {
+for (const [name, scene] of Object.entries({speed, standard, pulse, drone})) {
   mkdirSync(join(dir, name), {recursive: true});
   writeFileSync(join(dir, name, 'index.html'), shell);
   writeFileSync(join(dir, name, 'inspector.json'), JSON.stringify({...scene, skin}));
@@ -61,7 +82,7 @@ for (const [name, scene] of Object.entries({speed, standard})) {
 
 const pages = json(join(out, 'pages.json'));
 for (const locale of ['en', 'ko', 'ja']) {
-  assert.deepEqual(pages.filter(p => p.locale === locale).map(p => p.id).sort(), ['export', 'index', 'material']);
+  assert.deepEqual(pages.filter(p => p.locale === locale).map(p => p.id).sort(), ['custom', 'export', 'index', 'material', 'odin']);
 }
 for (const {id, url} of pages) {
   const panel = panels[id];

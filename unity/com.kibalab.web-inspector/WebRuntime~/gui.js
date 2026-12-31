@@ -54,15 +54,26 @@ export class GUI {
   }
   begin(event) {
     this.list=[];this.indent=0;this.disabled=false;this.changed=false;
+    this.region=null;
+    this.handleColor=vec('UnityEngine.Color',[1,1,1,1]);
     this.event=event;this.checks=[];this.scopes=[];this.drawing=null;this.serial=0;
   }
   push(kind,title,properties={}) {
+    if(kind!=='drawing')this.region=null;
     if(this.list.length>=2500)throw new Unsupported('Too many controls in one inspector');
     const c={index:this.list.length,kind,label:String(title??''),indent:this.indent,
       key:this.drawing?.path??'',...properties};
     c.disabled=!!(this.disabled||properties.disabled);
     this.list.push(c);
     return c;
+  }
+  // Draw calls inside one GetRect share its coordinates and occupy one layout row.
+  draw(op) {
+    const area=this.region;
+    if(!area)throw new Unsupported('Drawing outside a layout rect');
+    area.row??=this.push('drawing','',{bounds:area.bounds,height:area.bounds[3],ops:[]});
+    if(area.row.ops.length>=2048)throw new Unsupported('Too many drawing commands');
+    area.row.ops.push(op);
   }
   respond(cmd,original=cmd.value) {
     const e=this.event;
@@ -276,7 +287,12 @@ export class GUI {
       if(n==='get_fieldInfo')return self.$field;
     }
     if(t==='UnityEditor.SerializedObject'||t==='UnityEditor.SerializedProperty')return this.serializedAPI(n,self,args);
+    if(t==='UnityEngine.GUIStyleState'){
+      if(n==='set_textColor'){self.textColor=a;return;}
+      if(n==='get_textColor')return self.textColor??vec('UnityEngine.Color',[1,1,1,1]);
+    }
     if(t==='UnityEngine.GUIStyle'||t==='UnityEngine.GUISkin'||t==='UnityEditor.EditorStyles') {
+      if(n==='get_normal')return self.normal??=obj('UnityEngine.GUIStyleState');
       if(n.startsWith('get_'))return obj('UnityEngine.GUIStyle',{style:n.slice(4)});
       if(n==='.ctor')return Object.assign(self,{style:a?.style??a});
       if(n.startsWith('set_')){self[n.slice(4)]=a;return;}
@@ -310,14 +326,32 @@ export class GUI {
       const width=this.r.data.width-22;
       if(n==='GetRect' && typeof a==='number' && typeof b==='number'){
         const opts=Object.assign({},...(Array.isArray(args.at(-1))?args.at(-1):[]));
-        return rect(18,0,opts.width??(opts.expandWidth||a===0?width:a),opts.height??(typeof d==='number'?d:b));
+        const area=rect(18,0,opts.width??(opts.expandWidth||a===0?width:a),opts.height??(typeof d==='number'?d:b));
+        this.region={bounds:components(area)};
+        return area;
       }
       return rect(18,0,width);
     }
     if(t==='UnityEditor.EditorGUI'&&n==='DrawRect'){
+      if(this.region)return this.draw({kind:'rect',rect:components(a),color:components(b)});
       const [x,y,w,h]=components(a);
       this.push('paint','',{rect:[x,y,w,h],height:h,color:components(b)});
       return;
+    }
+    if(t==='UnityEditor.Handles'){
+      if(n==='get_color')return this.handleColor;
+      if(n==='set_color'){this.handleColor=a;return;}
+      if(n==='DrawAAPolyLine'&&Array.isArray(args.at(-1))){
+        const points=args.at(-1);
+        bounded(points.length,16384);
+        return this.draw({kind:'line',width:typeof a==='number'?a:1,color:components(this.handleColor),
+          points:points.map(p=>[p.x,p.y])});
+      }
+    }
+    if(t==='UnityEngine.GUI'&&n==='Label'&&this.region&&a?.$type==='UnityEngine.Rect'){
+      const color=c?.normal?.textColor;
+      return this.draw({kind:'text',rect:components(a),text:label(b),color:color&&components(color),
+        style:c?.style,alignment:c?.alignment,fontSize:c?.fontSize,fontStyle:c?.fontStyle});
     }
     if(!['UnityEditor.EditorGUI','UnityEditor.EditorGUILayout','UnityEngine.GUI','UnityEngine.GUILayout'].includes(t))return unknown;
     const v=args.slice(),sig=m.args.slice();

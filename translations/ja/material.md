@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 description: マテリアルのインスペクターで Standard シェーダーを Cutout に切り替え、Alpha Cutoff を調整します。
 ---
 

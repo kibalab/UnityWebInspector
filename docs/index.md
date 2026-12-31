@@ -17,4 +17,4 @@ The sample’s `OnInspectorGUI` decides when to draw **Speed**. The browser runs
 
 :::snippet @shared/snippets/SpeedLimiterEditor.cs method=SpeedLimiterEditor.OnInspectorGUI
 
-[Install and export](./export.md) · [Try a material](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)
+[Install and export](./export.md) · [Custom editor](./custom.md) · [Odin Inspector](./odin.md) · [Standard material](./material.md) · [GitHub](https://github.com/kibalab/UnityWebInspector)

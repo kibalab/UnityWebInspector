@@ -1,6 +1,7 @@
 import { el, button, check, number, dragLabel, symbol } from './object.js';
 
 import { openColor } from './color-picker.js';
+import { renderDrawing } from './drawing.js';
 
 const axisNames = ['X','Y','Z','W'];
 const unit = n => Math.max(0, Math.min(1, Number(n) || 0));
@@ -68,6 +69,24 @@ function makeRow(initial, edit) {
       sync.push(c=>btn.disabled=c.array.disabled||(delta>0?c.array.count>=2048:!c.array.count));
       slot.append(btn);box.append(slot);
     }
+  }else if (kind === 'progress') {
+    const {slot}=field();
+    const input=el('input','im-progress-input');
+    input.type='range';
+    input.step=integer(initial.type)?'1':'any';
+    input.setAttribute('aria-label',name);
+    input.oninput=()=>change(normalize(current,input.valueAsNumber));
+    const text=el('span','im-progress-value');
+    slot.append(connect(input,c=>{
+      input.min=c.min;
+      input.max=c.max;
+      input.value=c.value;
+      const fraction=c.max>c.min?unit((c.value-c.min)/(c.max-c.min)):0;
+      slot.style.setProperty('--fill',fraction*100+'%');
+      if(c.color)slot.style.setProperty('--bar','rgb('+c.color.map(n=>Math.round(unit(n)*255)).join(',')+')');
+      text.textContent=Number(c.value.toFixed(3))+' / '+c.max;
+      input.setAttribute('aria-valuetext',text.textContent);
+    }),text);
   }else if (kind === 'tabs') {
     box.setAttribute('role', 'tablist');
     box.setAttribute('aria-label', name);
@@ -101,6 +120,8 @@ function makeRow(initial, edit) {
     if (initial.width > 0) item.style.width = initial.width + 'px';
     if (initial.height > 0) item.style.height = initial.height + 'px';
     box.append(item);
+  } else if (kind === 'drawing') {
+    sync.push(c=>renderDrawing(box,c));
   } else if (kind === 'paint') {
     sync.push(c=>{
       const [r,g,b,a]=c.color;
@@ -372,6 +393,11 @@ export function mountEditor(editor, onChange, onError) {
       if (c.kind === 'begin') {
         item ??= {box:el('div',c.style === 'vertical' ? 'im-stack' : c.style === 'positioned' ? 'im-rect-line' : c.style === 'axes' ? 'im-axis-group' : 'im-line')};
         if(c.style?.startsWith('material-'))item.box.className='im-'+c.style;
+        if(c.style==='attribute-box'){
+          item.box.className='im-attribute-box';
+          item.box.setAttribute('role','group');
+          item.box.setAttribute('aria-label',c.label);
+        }
         parents.push(item.box);
         locations.set(item.box,0);
       } else {

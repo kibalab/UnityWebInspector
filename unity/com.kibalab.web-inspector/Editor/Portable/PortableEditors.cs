@@ -41,9 +41,14 @@ namespace Kiba.WebInspector.Portable
                     // and executing its OnEnable during export.
                     editor = FindEditor != null ? (Type)FindEditor.Invoke(null, new object[] {type, false})
                         : FindCustomType<CustomEditor, Editor>(type);
+                    if (IsOdinHost(editor)) editor = FindCustomType<CustomEditor, Editor>(type);
                     editors[type] = editor;
                 }
-                if (editor == null || !ILGraph.IsUserType(editor)) return;
+                if (editor == null || !ILGraph.IsUserType(editor))
+                {
+                    if (typeof(MonoBehaviour).IsAssignableFrom(type)) AddAttributeInspector(type, data);
+                    return;
+                }
                 graph.Register(editor);
                 data["editor"] = ILGraph.Name(editor);
                 data["editorCtor"] = Constructor(editor);
@@ -61,6 +66,7 @@ namespace Kiba.WebInspector.Portable
                 {
                     if (candidate.IsAbstract || !typeof(TBase).IsAssignableFrom(candidate) ||
                         !ILGraph.IsUserType(candidate)) continue;
+                    if (typeof(TBase) == typeof(Editor) && IsOdinHost(candidate)) continue;
                     foreach (var attr in candidate.CustomAttributes)
                     {
                         if (attr.AttributeType != typeof(TAttribute)) continue;

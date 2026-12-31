@@ -1,0 +1,46 @@
+.im-attribute-box {
+  --left: 6px;
+  margin: 3px 4px 5px 16px;
+  padding-bottom: 3px;
+  border: 1px solid var(--wi-border);
+  border-radius: 3px;
+  background: var(--wi-raised);
+}
+.im-attribute-box::before {
+  content: attr(aria-label);
+  display: block;
+  margin-bottom: 5px;
+  padding: 3px 7px;
+  font-weight: 600;
+  background: var(--wi-heading);
+  border-bottom: 1px solid var(--wi-edge);
+}
+.im-action[data-style=attribute] { margin-block: 4px; }
+.wi-inspector .im-action[data-style=attribute] .im-button { width: 100%; height: 22px; }
+.im-progress .im-slot {
+  position: relative;
+  justify-content: center;
+  height: var(--wi-line,18px);
+  border: 1px solid var(--wi-edge);
+  border-radius: 2px;
+  background: linear-gradient(to right,var(--bar,var(--wi-focus)) var(--fill),var(--wi-input) var(--fill));
+}
+.im-progress-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.im-progress-input:disabled { cursor: default; }
+.im-progress .im-slot:has(:focus-visible) { outline: 1px solid var(--wi-focus); }
+.im-progress-value {
+  pointer-events: none;
+  white-space: nowrap;
+  color: white;
+  text-shadow: 0 1px 2px black,0 0 2px #000b;
+  font-variant-numeric: tabular-nums;
+}
+.im-progress.im-disabled .im-slot { opacity: .6; }

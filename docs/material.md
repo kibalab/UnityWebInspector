@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 5
 description: Switch the Standard shader to Cutout and adjust Alpha Cutoff in a live material inspector.
 ---
 

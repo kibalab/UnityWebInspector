@@ -10,3 +10,5 @@ locales:
   en: { label: English, prefix: "" }
   ko: { label: 한국어, prefix: ko }
   ja: { label: 日本語, prefix: ja }
+snippetRoots:
+  sample: site/samples
